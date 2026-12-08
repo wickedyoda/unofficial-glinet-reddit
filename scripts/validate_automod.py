@@ -20,6 +20,10 @@ class UniqueKeyLoader(SafeLoader):
 
 def _construct_mapping(loader: UniqueKeyLoader, node: yaml.Node, deep: bool = False) -> dict[Any, Any]:
     mapping: dict[Any, Any] = {}
+    # Merge keys (`<<: *anchor`) are resolved by flatten_mapping; without it every
+    # anchor merge fails with "could not determine a constructor for the tag
+    # 'tag:yaml.org,2002:merge'" because this replaces the default constructor.
+    loader.flatten_mapping(node)
     for key_node, value_node in node.value:
         key = loader.construct_object(key_node, deep=deep)
         if key in mapping:
@@ -200,6 +204,23 @@ def validate(target_path: Path, spec_path: Path) -> list[str]:
 
         if "parent_submission" in doc and rule_type != "comment":
             errors.append(f"{rule_name}: `parent_submission` can only be used when `type: comment`.")
+
+        # Checks *and actions* are allowed inside sub-groups, so a nested action
+        # must be validated too - a top-level-only check lets
+        # `parent_submission: {action: delete}` through.
+        nested = doc.get("parent_submission")
+        if isinstance(nested, dict):
+            nested_action = nested.get("action")
+            if nested_action is not None:
+                if not isinstance(nested_action, str):
+                    errors.append(
+                        f"{rule_name}: `parent_submission.action` must be a string when provided."
+                    )
+                elif nested_action.strip().lower() not in spec.submission_actions:
+                    errors.append(
+                        f"{rule_name}: invalid `parent_submission.action` value `{nested_action}`. "
+                        f"Allowed: {', '.join(sorted(spec.submission_actions))}."
+                    )
 
         action = doc.get("action")
         if action is not None:
