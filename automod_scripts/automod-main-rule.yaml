@@ -181,6 +181,12 @@ author:
   ~name:
     - "GLiNet_WiFi"
     - "SpecialistForever275"
+    - "WillQiu"
+    - "Inevitable-Yak1688"
+    - "Lumpy-Account-485"
+    - "ThaliaTan"
+    - "OkResolution3937"
+    - "GL-Miles"
 action: remove
 action_reason: "Unauthorized use of GL.iNet Employee flair"
 message: |
@@ -196,7 +202,7 @@ modmail: |
 # RULE 9: Auto-approve comments from trusted users.
 type: comment
 author:
-  name: [GLiNet_WiFi, SpecialistForever275, WillQiu, LiteratureThink5259, Inevitable-Yak1688, Lumpy-Account-485]
+  name: [GLiNet_WiFi, SpecialistForever275, WillQiu, LiteratureThink5259, Inevitable-Yak1688, Lumpy-Account-485, ThaliaTan, OkResolution3937, GL-Miles]
 action: approve
 
 ---
@@ -204,9 +210,20 @@ action: approve
 # RULE 10: Auto-approve self-post submissions from trusted users.
 # Link submissions are intentionally excluded so Rule 7 continues
 # to control non-allowlisted domains for these accounts as well.
-type: submission
-is_self: true
+type: text submission
 author:
-  name: [GLiNet_WiFi, SpecialistForever275, WillQiu, LiteratureThink5259, Inevitable-Yak1688, Lumpy-Account-485]
+  name: [GLiNet_WiFi, SpecialistForever275, WillQiu, LiteratureThink5259, Inevitable-Yak1688, Lumpy-Account-485, ThaliaTan, OkResolution3937, GL-Miles]
 action: approve
 
+---
+
+# RULE 11: Give official GL.iNet staff the "Gl.iNet Employee" flair.
+# Only applies when the post has no flair of its own: overwrite_flair
+# stays false so a topic flair the author picked (questions/support,
+# news, ...) is never replaced by the employee badge.
+# moderators_exempt: false so staff who are also moderators are included.
+type: submission
+author:
+  name: [WillQiu, Inevitable-Yak1688, Lumpy-Account-485, ThaliaTan, OkResolution3937, GL-Miles]
+moderators_exempt: false
+set_flair: "Gl.iNet Employee"

@@ -40,6 +40,7 @@ The validator checks YAML parsing, duplicate keys, rule/action/type constraints,
 - Leave `GL.iNet Announcements` posts open for normal discussion
 - Auto-approve trusted link submissions from `admon.in.ua`, `github.com`, `gl-inet.com`, `gl-inet.net`, `goodcloud.xyz`, `remotetohome.io`, `thewirednomad.com`, `traveryates.com`, `twy4.us`, and `wickedyoda.com` and their subdomains
 - Filter non-trusted link submissions to mod queue, notify the author, and send modmail for manual review
+- Give the `Gl.iNet Employee` flair to official GL.iNet staff accounts, and remove it from anyone else
 
 ## GitHub Actions validation
 
