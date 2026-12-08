@@ -11,22 +11,51 @@ on:
       - reopened
       - ready_for_review
 
+permissions:
+  contents: read
+
+concurrency:
+  group: automod-status-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-automod:
     name: Validate AutoMod Rules
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.13"
+          cache: pip
 
       - name: Install dependencies
-        run: python -m pip install --upgrade pip pyyaml
+        run: python -m pip install -r requirements.txt
 
-      - name: Validate AutoMod format
-        run: python scripts/validate_automod.py automod_scripts/automod-main-rule.yaml --spec automod_scripts/reddit_automod_rules.md
+      - name: Test the validator
+        run: python -m unittest discover -s scripts -v
+
+      # Every rule file is validated, not one hardcoded path: a second rule file
+      # that CI never looks at is where the empty trailing document and the
+      # copy-pasted action_reason survive for months.
+      - name: Validate every rule file
+        run: |
+          set -euo pipefail
+          spec="automod_scripts/reddit_automod_rules.md"
+          mapfile -t files < <(git ls-files 'automod_scripts/*.yaml' 'ls-auto-scripts/*.yaml')
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No rule files found to validate" >&2
+            exit 1
+          fi
+          status=0
+          for f in "${files[@]}"; do
+            echo "::group::validate ${f}"
+            python scripts/validate_automod.py "$f" --spec "$spec" || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
