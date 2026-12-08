@@ -93,7 +93,7 @@ comment: |
 type: submission
 flair_text: ["GL.iNet Announcements"]
 author:
-  ~name:
+  ~name (full-exact):
     - "wickedwarlock84"
     - "GLiNet_WiFi"
 action: remove
@@ -178,7 +178,7 @@ modmail: |
 type: any
 author:
   flair_text: "Gl.iNet Employee"
-  ~name:
+  ~name (full-exact):
     - "GLiNet_WiFi"
     - "SpecialistForever275"
     - "WillQiu"
@@ -202,7 +202,7 @@ modmail: |
 # RULE 9: Auto-approve comments from trusted users.
 type: comment
 author:
-  name: [GLiNet_WiFi, SpecialistForever275, WillQiu, LiteratureThink5259, Inevitable-Yak1688, Lumpy-Account-485, ThaliaTan, OkResolution3937, GL-Miles]
+  name (full-exact): [GLiNet_WiFi, SpecialistForever275, WillQiu, LiteratureThink5259, Inevitable-Yak1688, Lumpy-Account-485, ThaliaTan, OkResolution3937, GL-Miles]
 action: approve
 
 ---
@@ -212,18 +212,25 @@ action: approve
 # to control non-allowlisted domains for these accounts as well.
 type: text submission
 author:
-  name: [GLiNet_WiFi, SpecialistForever275, WillQiu, LiteratureThink5259, Inevitable-Yak1688, Lumpy-Account-485, ThaliaTan, OkResolution3937, GL-Miles]
+  name (full-exact): [GLiNet_WiFi, SpecialistForever275, WillQiu, LiteratureThink5259, Inevitable-Yak1688, Lumpy-Account-485, ThaliaTan, OkResolution3937, GL-Miles]
 action: approve
 
 ---
 
-# RULE 11: Give official GL.iNet staff the "Gl.iNet Employee" flair.
-# Only applies when the post has no flair of its own: overwrite_flair
-# stays false so a topic flair the author picked (questions/support,
-# news, ...) is never replaced by the employee badge.
-# moderators_exempt: false so staff who are also moderators are included.
-type: submission
-author:
-  name: [WillQiu, Inevitable-Yak1688, Lumpy-Account-485, ThaliaTan, OkResolution3937, GL-Miles]
+# RULE 11: Official GL.iNet staff carry the "Gl.iNet Employee" user flair.
+# set_flair inside the author sub-group sets the USER flair - the same
+# badge Rule 8 protects - not the post's link flair, so the two rules
+# agree and a chosen topic flair is never overwritten.
+# moderators_exempt: false so staff who also moderate are included.
+# overwrite_flair stays false so a flair the user already picked survives.
+type: any
 moderators_exempt: false
-set_flair: "Gl.iNet Employee"
+author:
+  name (full-exact):
+    - "WillQiu"
+    - "Inevitable-Yak1688"
+    - "Lumpy-Account-485"
+    - "ThaliaTan"
+    - "OkResolution3937"
+    - "GL-Miles"
+  set_flair: "Gl.iNet Employee"
