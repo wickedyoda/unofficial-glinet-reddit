@@ -92,6 +92,7 @@ author:
   ~name (full-exact):
     - "wickedwarlock84"
     - "GLiNet_WiFi"
+    - "Alfie_GLiNet"
 action: remove
 action_reason: "Restricted flair misuse: GL.iNet Announcements"
 comment_stickied: true
@@ -111,8 +112,6 @@ domain:
   - "gl-inet.com"
   - "gl-inet.net"
   - "glkvm.com"
-  - "glkvm.top"
-  - "goodcloud.xyz"
   - "icanhazvpn.com"
   - "redd.it"
   - "reddit.com"
@@ -122,6 +121,7 @@ domain:
   - "traveryates.com"
   - "twy4.us"
   - "wickedyoda.com"
+  - "gl-i.net"
 action: approve
 action_reason: "Trusted domain allowlist."
 
@@ -136,8 +136,6 @@ type: link submission
   - "gl-inet.com"
   - "gl-inet.net"
   - "glkvm.com"
-  - "glkvm.top"
-  - "goodcloud.xyz"
   - "icanhazvpn.com"
   - "redd.it"
   - "reddit.com"
@@ -147,6 +145,7 @@ type: link submission
   - "traveryates.com"
   - "twy4.us"
   - "wickedyoda.com"
+  - "gl-i.net"
 action: filter
 action_reason: "Non-trusted domain requires moderator approval."
 comment_stickied: true
@@ -172,14 +171,15 @@ type: any
 author:
   flair_text: "Gl.iNet Employee"
   ~name (full-exact):
-    - "GLiNet_WiFi"
-    - "SpecialistForever275"
     - "WillQiu"
-    - "Inevitable-Yak1688"
-    - "Lumpy-Account-485"
+    - "Spiritual_Vast_3054"
+    - "charles-cxs"
     - "ThaliaTan"
-    - "OkResolution3937"
+    - "Elegant_Jacket_365"
     - "GL-Miles"
+    - "Alfie_GLiNet"
+    - "GLiNet_WiFi"
+    - "Glinet_Bruce"
 action: remove
 action_reason: "Unauthorized use of GL.iNet Employee flair"
 message: |
@@ -196,15 +196,15 @@ type: comment
 author:
   name (full-exact):
     [
-      GLiNet_WiFi,
-      SpecialistForever275,
       WillQiu,
-      LiteratureThink5259,
-      Inevitable-Yak1688,
-      Lumpy-Account-485,
+      Spiritual_Vast_3054,
+      charles-cxs,
       ThaliaTan,
-      OkResolution3937,
+      Elegant_Jacket_365,
       GL-Miles,
+      Alfie_GLiNet,
+      GLiNet_WiFi,
+      Glinet_Bruce,
     ]
 action: approve
 
@@ -216,15 +216,15 @@ type: text submission
 author:
   name (full-exact):
     [
-      GLiNet_WiFi,
-      SpecialistForever275,
       WillQiu,
-      LiteratureThink5259,
-      Inevitable-Yak1688,
-      Lumpy-Account-485,
+      Spiritual_Vast_3054,
+      charles-cxs,
       ThaliaTan,
-      OkResolution3937,
+      Elegant_Jacket_365,
       GL-Miles,
+      Alfie_GLiNet,
+      GLiNet_WiFi,
+      Glinet_Bruce,
     ]
 action: approve
 
@@ -240,9 +240,12 @@ moderators_exempt: false
 author:
   name (full-exact):
     - "WillQiu"
-    - "Inevitable-Yak1688"
-    - "Lumpy-Account-485"
+    - "Spiritual_Vast_3054"
+    - "charles-cxs"
     - "ThaliaTan"
-    - "OkResolution3937"
+    - "Elegant_Jacket_365"
     - "GL-Miles"
+    - "Alfie_GLiNet"
+    - "GLiNet_WiFi"
+    - "Glinet_Bruce"
   set_flair: "Gl.iNet Employee"
